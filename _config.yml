@@ -1,45 +1,85 @@
-# Technical settings — managed by the OneSTOP team, not editable in Pages CMS.
-# Lab-specific texts (name, contact, etc.) live in _data/lab.yml.
+# Technical settings, managed by the OneSTOP team with build.py from the
+# shared Living Lab template. Not editable in Pages CMS; edits here are
+# overwritten on the next template update.
+# Texts in every language live in _data/text/<language>.yml (editable in Pages CMS).
 
-title: "Belgium Living Lab"
-description: A OneSTOP Living Lab for the detection and monitoring of invasive alien species.
-url: ""        # e.g. https://belgium.onestop-project.eu (set per lab)
+title: "Living Lab België · Belgique"
+description: "A OneSTOP Living Lab for the detection and monitoring of invasive alien species in Belgium."
+url: "https://pensoft.github.io"    # e.g. https://belgium.onestop-project.eu once the domain is set
 baseurl: "/onestop-lab-belgium"    # leave empty when a custom domain is used
 
-# true = hide the site from search engines (testing). Set to false at launch.
+# true = hide the site from search engines (preview). Set to false at launch.
 noindex: true
 
-# No GitHub Pages default theme (Primer): its assets/css/style.scss would replace ours.
+# First language = the site root, the others live under /<code>/.
+languages:
+  - code: "nl"
+    name: "Nederlands"
+  - code: "fr"
+    name: "Français"
 theme: null
-
-markdown: kramdown
+markdown: "kramdown"
 kramdown:
-  input: GFM
+  input: "GFM"
   hard_wrap: false
-
-permalink: /news/:title/
-
-collections:
-  subpages:
-    output: true
-    permalink: /:name/
-
+permalink: "/news/:title/"
 defaults:
-  - scope: { path: "index.md" }
-    values: { layout: lab }
-  - scope: { path: "", type: posts }
-    values: { layout: post }
-  - scope: { path: "", type: subpages }
-    values: { layout: page }
-
+  - scope:
+      path: ""
+    values:
+      lang: "nl"
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+      ref: "news"
+  - scope:
+      path: "index.md"
+    values:
+      layout: "lab"
+      ref: "home"
+  - scope:
+      path: "about.md"
+    values:
+      layout: "about"
+      ref: "about"
+  - scope:
+      path: "resources.md"
+    values:
+      layout: "resources"
+      ref: "resources"
+  - scope:
+      path: "fr"
+    values:
+      lang: "fr"
+  - scope:
+      path: "fr"
+      type: "posts"
+    values:
+      permalink: "/fr/news/:title/"
+  - scope:
+      path: "fr/index.md"
+    values:
+      layout: "lab"
+      ref: "home"
+  - scope:
+      path: "fr/about.md"
+    values:
+      layout: "about"
+      ref: "about"
+  - scope:
+      path: "fr/resources.md"
+    values:
+      layout: "resources"
+      ref: "resources"
 plugins:
-  - jekyll-seo-tag
-  - jekyll-feed
-
+  - "jekyll-seo-tag"
+  - "jekyll-feed"
 exclude:
-  - README.md
-  - HANDOVER.md
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - .pages.yml
+  - "README.md"
+  - "HANDOVER.md"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "vendor"
+  - ".pages.yml"

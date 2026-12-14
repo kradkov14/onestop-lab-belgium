@@ -1,0 +1,14 @@
+---
+layout: default
+permalink: /404.html
+---
+{%- assign lang = site.languages.first.code -%}
+{%- assign t = site.data.text[lang] -%}
+{%- assign home = site.pages | where: "ref", "home" | where: "lang", lang | first -%}
+<section class="section not-found">
+  <div class="container narrow">
+    <h1 class="page-title">404</h1>
+    <p class="lead">{{ t.not_found }}</p>
+    <a class="btn" href="{{ home.url | relative_url }}">{{ t.menu_home }}</a>
+  </div>
+</section>

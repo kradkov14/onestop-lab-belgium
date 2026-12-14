@@ -1,0 +1,33 @@
+---
+title: "Bronnen"
+intro: "Nuttige links en documenten van het Living Lab en het OneSTOP-project."
+sections:
+  - title: "OneSTOP-project"
+    items:
+      - title: "OneSTOP-website"
+        description: "Nieuws, resultaten en rapporten van het project (Engels)."
+        link: "https://onestop-project.eu"
+        file: ""
+      - title: "OneSTOP Living Labs"
+        description: "De vijf Living Labs op één kaart."
+        link: "https://onestop-project.eu/living-labs"
+        file: ""
+      - title: "OneSTOP-nieuwsbrieven"
+        description: "Lees de nieuwsbrieven van het project."
+        link: "https://onestop-project.eu/newsletters"
+        file: ""
+      - title: "Projectmateriaal"
+        description: "Brochures, posters en ander OneSTOP-materiaal."
+        link: "https://onestop-project.eu/project-materials"
+        file: ""
+  - title: "Invasieve exoten melden"
+    items:
+      - title: "PlantAlert-app"
+        description: "Help invasieve planten herkennen met je smartphone."
+        link: "https://onestop-project.eu/news/spot-scan-survey-help-identify-invasive-plants-future"
+        file: ""
+      - title: "iNaturalist"
+        description: "Meld en herken de planten en dieren die je ziet."
+        link: "https://www.inaturalist.org"
+        file: ""
+---

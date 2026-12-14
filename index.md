@@ -1,36 +1,36 @@
 ---
-title: "Belgium Living Lab"
-subtitle: "Brussels, Belgium"
-hero_image: /images/hero.jpg
-intro: "The Belgium Living Lab brings together local authorities, nature conservation organisations, businesses, biological recorders and the OneSTOP research team to co-create new ways of detecting and monitoring invasive alien species."
+title: "Living Lab België"
+subtitle: "Brussel, België"
+hero_image: "/images/hero.jpg"
+intro: "Het Belgische Living Lab brengt lokale overheden, natuurbeschermingsorganisaties, bedrijven, waarnemers en het OneSTOP-onderzoeksteam samen om nieuwe manieren te ontwikkelen om invasieve exoten op te sporen en te monitoren."
 facts:
-  - label: Location
-    value: "Belgium"
-  - label: Climate
-    value: "Temperate oceanic climate (Köppen: Cfb), with no dry season and warm summers"
+  - label: "Locatie"
+    value: "België"
+  - label: "Klimaat"
+    value: "Gematigd zeeklimaat (Köppen: Cfb), zonder droog seizoen en met warme zomers"
 highlights:
-  - title: Landscape and land use
+  - title: "Landschap en landgebruik"
     body: |-
-      - Agricultural areas: ~44%
-      - Residential land: ~9%
-      - Protected areas from terrestrial land: ~14.7%
-      - Forests, grasslands, private gardens, and public parks
-  - title: Key risk factors
+      - Landbouwgebied: ~44%
+      - Woongebied: ~9%
+      - Beschermd gebied op het land: ~14,7%
+      - Bossen, graslanden, privétuinen en openbare parken
+  - title: "Belangrijkste risicofactoren"
     body: |-
-      - Inland port
-      - Airport
-      - Botanical gardens
-      - Dense road, rail, and canal infrastructure
-      - International trade
-      - Gardening and horticulture
-      - Pet trade
-  - title: Technologies
-    body: |-
-      The Living Lab hosts an AMI trap for automated monitoring of nocturnal insects, an airDNA sampler and a weather station, plus a vehicle-mounted CamAlien unit for mapping invasive plants and roadkill along roads and rivers.
+      - Binnenhaven
+      - Luchthaven
+      - Botanische tuinen
+      - Dicht netwerk van wegen, spoorwegen en kanalen
+      - Internationale handel
+      - Tuinieren en sierteelt
+      - Handel in huisdieren
 gallery: []
+contact_title: "Doe mee"
+contact_text: "Wil je meegaan op terreinbezoeken, deelnemen aan een bioblitz of helpen invasieve exoten in je buurt te melden? Neem contact op met het Living Lab-team."
+contact_button: "Mail het Living Lab-team"
 ---
-The Belgium Living Lab is one of five OneSTOP Living Labs across Europe. It is a real-world environment for testing new detection methods, refining tools and informing invasive species management policy in Belgium.
+Het Belgische Living Lab is een van de vijf OneSTOP Living Labs in Europa. Het is een praktijkomgeving om nieuwe detectiemethoden te testen, instrumenten te verfijnen en het beleid rond invasieve exoten in België te onderbouwen.
 
-A core stakeholder group identifies priority species and locations, tests new technologies, engages potential users and supports citizen science activities. Feedback from the Lab is used to improve the technologies and workflows, and the data it generates feeds into the OneSTOP data-driven prioritisation system.
+Een kerngroep van belanghebbenden bepaalt de prioritaire soorten en locaties, test nieuwe technologieën, betrekt mogelijke gebruikers en ondersteunt burgerwetenschap. De feedback van het Lab helpt de technologieën en werkwijzen te verbeteren, en de verzamelde gegevens voeden het datagedreven prioriteringssysteem van OneSTOP.
 
-Read more about the Lab's launch on the [OneSTOP website](https://onestop-project.eu/news/onestop-launches-belgian-living-lab-advance-invasive-species-monitoring).
+Lees meer over het Lab op de [OneSTOP-website](https://onestop-project.eu/news/onestop-launches-belgian-living-lab-advance-invasive-species-monitoring) (Engels).

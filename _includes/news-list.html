@@ -1,3 +1,6 @@
+{%- comment -%}
+  include.posts: posts of one language; include.limit: how many to show.
+{%- endcomment -%}
 <div class="news-grid">
   {% for post in include.posts limit: include.limit %}
   <a class="news-card" href="{{ post.url | relative_url }}">

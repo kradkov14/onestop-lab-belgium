@@ -1,0 +1,71 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: site.languages.first.code -%}
+{%- assign t = site.data.text[lang] -%}
+{%- comment -%}
+  Three tabs: background, organisations, technologies. Without JavaScript
+  all three panels are shown one after another.
+{%- endcomment -%}
+<section class="section about">
+  <div class="container">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.intro.size > 0 %}<p class="lead about-intro">{{ page.intro }}</p>{% endif %}
+
+    <div class="tabs" data-tabs>
+      <div class="tab-list" role="tablist" aria-label="{{ page.title }}" hidden>
+        <button type="button" role="tab" id="tab-background" aria-controls="background" aria-selected="true">{{ page.background_tab }}</button>
+        <button type="button" role="tab" id="tab-organisations" aria-controls="organisations" aria-selected="false" tabindex="-1">{{ page.organisations_tab }}</button>
+        <button type="button" role="tab" id="tab-technologies" aria-controls="technologies" aria-selected="false" tabindex="-1">{{ page.technologies_tab }}</button>
+      </div>
+
+      <section class="tab-panel" id="background" role="tabpanel" aria-labelledby="tab-background">
+        <h2 class="tab-heading">{{ page.background_tab }}</h2>
+        <div class="split">
+          <div class="prose">{% include rich.html html=content %}</div>
+          {% if page.background_image.size > 0 %}
+          <figure class="split-media">
+            <img src="{{ page.background_image | relative_url }}" alt="{{ page.background_caption | escape }}">
+            {% if page.background_caption.size > 0 %}<figcaption>{{ page.background_caption }}</figcaption>{% endif %}
+          </figure>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="tab-panel" id="organisations" role="tabpanel" aria-labelledby="tab-organisations">
+        <h2 class="tab-heading">{{ page.organisations_tab }}</h2>
+        {% if page.organisations_intro.size > 0 %}<p class="panel-intro">{{ page.organisations_intro }}</p>{% endif %}
+        <div class="org-list">
+          {% for o in page.organisations %}
+          {% assign o_html = o.description | markdownify %}
+          <article class="org">
+            {% if o.logo.size > 0 %}<img class="org-logo" src="{{ o.logo | relative_url }}" alt="" loading="lazy">{% endif %}
+            <div class="org-body">
+              <h3>{{ o.name }}</h3>
+              <div class="prose">{% include rich.html html=o_html %}</div>
+              {% if o.url.size > 0 %}<a class="link-arrow" href="{{ o.url }}" rel="noopener" target="_blank">{{ t.visit_website }} ↗</a>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="tab-panel" id="technologies" role="tabpanel" aria-labelledby="tab-technologies">
+        <h2 class="tab-heading">{{ page.technologies_tab }}</h2>
+        {% if page.technologies_intro.size > 0 %}<p class="panel-intro">{{ page.technologies_intro }}</p>{% endif %}
+        <div class="tech-list">
+          {% for x in page.technologies limit: 3 %}
+          {% assign x_html = x.body | markdownify %}
+          <article class="tech">
+            {% if x.image.size > 0 %}<img class="tech-image" src="{{ x.image | relative_url }}" alt="{{ x.title | escape }}" loading="lazy">{% endif %}
+            <div class="tech-body">
+              <h3>{{ x.title }}</h3>
+              <div class="prose">{% include rich.html html=x_html %}</div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+  </div>
+</section>

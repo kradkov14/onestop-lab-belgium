@@ -1,4 +1,4 @@
 {% comment %}
-  Renders editor content. Pages CMS stores uploaded images as /images/...;
+  Renders editor content. Pages CMS stores uploads as /images/... and /files/...;
   prefix them with baseurl so they also work on a github.io project URL.
-{% endcomment %}{% assign img_prefix = 'src="' | append: site.baseurl | append: '/images/' %}{{ include.html | replace: 'src="/images/', img_prefix }}
+{% endcomment %}{% assign b = site.baseurl %}{{ include.html | replace: 'src="/images/', 'src="IMGPFX/images/' | replace: 'href="/images/', 'href="IMGPFX/images/' | replace: 'href="/files/', 'href="IMGPFX/files/' | replace: 'IMGPFX', b }}

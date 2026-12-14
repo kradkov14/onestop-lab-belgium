@@ -1,11 +1,21 @@
+{%- assign lang = page.lang | default: site.languages.first.code -%}
+{%- assign t = site.data.text[lang] -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if site.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   {% seo title=false %}
-  <title>{% if page.title and page.layout != 'lab' %}{{ page.title }} · {% endif %}{{ site.data.lab.name }} · OneSTOP</title>
+  <title>{% if page.title and page.ref != 'home' %}{{ page.title }} · {% endif %}{{ t.lab_name }} · OneSTOP</title>
+  {%- if site.languages.size > 1 and page.ref and page.collection != 'posts' %}
+  {%- for l in site.languages %}
+  {%- assign alt = site.pages | where: "ref", page.ref | where: "lang", l.code | first %}
+  {%- if alt %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ alt.url | absolute_url }}">
+  {%- endif %}
+  {%- endfor %}
+  {%- endif %}
   <link rel="preconnect" href="https://api.fontshare.com">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -18,5 +28,6 @@
     {{ content }}
   </main>
   {% include footer.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>
 </html>

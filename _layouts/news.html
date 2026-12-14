@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: site.languages.first.code -%}
+{%- assign t = site.data.text[lang] -%}
+{%- assign posts = site.posts | where: "lang", lang -%}
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">{{ t.menu_news }}</h1>
+    {% if posts.size > 0 %}
+      {% include news-list.html posts=posts limit=1000 %}
+    {% else %}
+      <p>{{ t.no_news }}</p>
+    {% endif %}
+  </div>
+</section>

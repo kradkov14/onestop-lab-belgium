@@ -1,21 +1,39 @@
-{% assign lab = site.data.lab %}
+{%- comment -%}
+  Uses `lang` and `t` (this language's texts from _data/text/<lang>.yml),
+  assigned in _layouts/default.html.
+{%- endcomment -%}
+{%- assign home = site.pages | where: "ref", "home" | where: "lang", lang | first -%}
+{%- assign news = site.pages | where: "ref", "news" | where: "lang", lang | first -%}
+{%- assign about = site.pages | where: "ref", "about" | where: "lang", lang | first -%}
+{%- assign resources = site.pages | where: "ref", "resources" | where: "lang", lang | first -%}
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">
+    <a class="brand" href="{{ home.url | relative_url }}">
       <img class="brand-onestop" src="{{ '/assets/img/onestop-logo.svg' | relative_url }}" alt="OneSTOP" width="122" height="31">
       <span class="brand-divider" aria-hidden="true"></span>
-      <span class="brand-lab">{{ lab.name }}</span>
+      <span class="brand-lab">{{ t.lab_name }}</span>
     </a>
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="{{ t.menu | default: 'Menu' }}">
     <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
-      <a href="{{ '/news/' | relative_url }}" {% if page.url contains '/news/' %}aria-current="page"{% endif %}>News</a>
-      {% assign extra = site.subpages | where: "menu", true | sort: "order" %}
-      {% for p in extra %}
-        <a href="{{ p.url | relative_url }}" {% if page.url == p.url %}aria-current="page"{% endif %}>{{ p.menu_title | default: p.title }}</a>
-      {% endfor %}
-      <a class="nav-external" href="https://onestop-project.eu/living-labs">OneSTOP project&nbsp;↗</a>
+    <nav class="site-nav" aria-label="{{ t.menu | default: 'Menu' }}">
+      <a href="{{ home.url | relative_url }}" {% if page.ref == 'home' %}aria-current="page"{% endif %}>{{ t.menu_home }}</a>
+      {% if about %}<a href="{{ about.url | relative_url }}" {% if page.ref == 'about' %}aria-current="page"{% endif %}>{{ t.menu_about }}</a>{% endif %}
+      <a href="{{ news.url | relative_url }}" {% if page.ref == 'news' %}aria-current="page"{% endif %}>{{ t.menu_news }}</a>
+      {% if resources %}<a href="{{ resources.url | relative_url }}" {% if page.ref == 'resources' %}aria-current="page"{% endif %}>{{ t.menu_resources }}</a>{% endif %}
+      <a class="nav-external" href="https://onestop-project.eu/living-labs">{{ t.menu_onestop }}&nbsp;↗</a>
+      {%- if site.languages.size > 1 %}
+      <span class="lang-switch" role="group" aria-label="{{ t.language | default: 'Language' }}">
+        {%- for l in site.languages %}
+          {%- assign target = site.pages | where: "ref", page.ref | where: "lang", l.code | first %}
+          {%- unless target %}{% assign target = site.pages | where: "ref", "home" | where: "lang", l.code | first %}{% endunless %}
+          {%- if l.code == lang %}
+          <span class="lang-current" title="{{ l.name }}" aria-current="true">{{ l.code | upcase }}</span>
+          {%- else %}
+          <a href="{{ target.url | relative_url }}" hreflang="{{ l.code }}" lang="{{ l.code }}" title="{{ l.name }}">{{ l.code | upcase }}</a>
+          {%- endif %}
+        {%- endfor %}
+      </span>
+      {%- endif %}
     </nav>
   </div>
 </header>

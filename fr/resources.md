@@ -1,0 +1,33 @@
+---
+title: "Ressources"
+intro: "Liens et documents utiles du Living Lab et du projet OneSTOP."
+sections:
+  - title: "Projet OneSTOP"
+    items:
+      - title: "Site web de OneSTOP"
+        description: "Actualités, résultats et rapports du projet (en anglais)."
+        link: "https://onestop-project.eu"
+        file: ""
+      - title: "Living Labs OneSTOP"
+        description: "Les cinq Living Labs sur une carte."
+        link: "https://onestop-project.eu/living-labs"
+        file: ""
+      - title: "Lettres d’information OneSTOP"
+        description: "Lire les lettres d’information du projet."
+        link: "https://onestop-project.eu/newsletters"
+        file: ""
+      - title: "Supports du projet"
+        description: "Brochures, affiches et autres supports OneSTOP."
+        link: "https://onestop-project.eu/project-materials"
+        file: ""
+  - title: "Signaler des espèces envahissantes"
+    items:
+      - title: "Application PlantAlert"
+        description: "Aidez à identifier les plantes envahissantes avec votre téléphone."
+        link: "https://onestop-project.eu/news/spot-scan-survey-help-identify-invasive-plants-future"
+        file: ""
+      - title: "iNaturalist"
+        description: "Signalez et identifiez les plantes et les animaux que vous observez."
+        link: "https://www.inaturalist.org"
+        file: ""
+---

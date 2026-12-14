@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: site.languages.first.code -%}
+{%- assign t = site.data.text[lang] -%}
+<section class="section">
+  <div class="container">
+    <h1 class="page-title">{{ page.title }}</h1>
+    {% if page.intro.size > 0 %}<p class="lead resources-intro">{{ page.intro }}</p>{% endif %}
+    {% assign body = content | strip %}
+    {% if body.size > 0 %}<div class="prose resources-text">{% include rich.html html=content %}</div>{% endif %}
+
+    {% for s in page.sections %}
+    {% if s.items.size > 0 %}
+    <section class="resource-section">
+      {% if s.title.size > 0 %}<h2 class="section-title">{{ s.title }}</h2>{% endif %}
+      <div class="resource-list">
+        {% for r in s.items %}
+        {%- if r.file.size > 0 -%}
+          {%- assign href = r.file | relative_url -%}{%- assign label = t.download -%}{%- assign kind = 'file' -%}
+        {%- else -%}
+          {%- assign href = r.link -%}{%- assign label = t.open_link -%}{%- assign kind = 'link' -%}
+        {%- endif -%}
+        <a class="resource resource-{{ kind }}" href="{{ href }}" {% if kind == 'link' %}rel="noopener" target="_blank"{% else %}download{% endif %}>
+          <span class="resource-icon" aria-hidden="true"></span>
+          <span class="resource-body">
+            <span class="resource-title">{{ r.title }}</span>
+            {% if r.description.size > 0 %}<span class="resource-desc">{{ r.description }}</span>{% endif %}
+          </span>
+          <span class="resource-action">{{ label }}{% if kind == 'link' %} ↗{% else %} ↓{% endif %}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
